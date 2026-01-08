@@ -132,13 +132,27 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+    "Job Applicant": {
+        "before_insert": "job_recruitment.api.screening.save_questionnaire_responses"
+        # "before_save": "job_recruitment.api.screening.save_questionnaire_responses"
+    }
+}
+
+fixtures = [
+	{"dt": "Web Form", 
+		"filters": [
+		["name", "in", ["Job Applicant"]]
+	]
+	},
+	{
+        "dt": "Custom DocPerm", 
+        "filters": [
+            ["role", "in", ["System Manager", "HR Manager", "Employee"]]
+        ]
+    }
+]
+
 
 # Scheduled Tasks
 # ---------------
